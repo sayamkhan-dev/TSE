@@ -1,0 +1,169 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+/* ────────────────────────────────────────
+   THEME TOKENS
+──────────────────────────────────────── */
+
+:root {
+  --bg-primary: #0A0A0B;
+  --bg-elevated: #141416;
+  --bg-hover: #1C1C1F;
+
+  --text-primary: #F5F5F7;
+  --text-secondary: #A1A1AA;
+  --text-tertiary: #52525B;
+
+  --accent: #5EE6FF;
+  --accent-soft: rgba(94, 230, 255, 0.10);
+  --accent-glow: rgba(94, 230, 255, 0.06);
+
+  --stroke: rgba(255, 255, 255, 0.06);
+  --stroke-hover: rgba(255, 255, 255, 0.10);
+
+  --panel-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.06),
+    0 4px 6px rgba(0, 0, 0, 0.2),
+    0 24px 48px rgba(0, 0, 0, 0.3);
+
+  --t: 250ms;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-theme='light'] {
+  --bg-primary: #F4F5F7;
+  --bg-elevated: #FFFFFF;
+  --bg-hover: #EDEEF1;
+
+  --text-primary: #111114;
+  --text-secondary: #6B7280;
+  --text-tertiary: #9CA3AF;
+
+  --accent: #2563EB;
+  --accent-soft: rgba(37, 99, 235, 0.08);
+  --accent-glow: rgba(37, 99, 235, 0.04);
+
+  --stroke: rgba(0, 0, 0, 0.07);
+  --stroke-hover: rgba(0, 0, 0, 0.12);
+
+  --panel-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.07),
+    0 4px 6px rgba(0, 0, 0, 0.04),
+    0 24px 48px rgba(0, 0, 0, 0.07);
+}
+
+/* ────────────────────────────────────────
+   RESET
+──────────────────────────────────────── */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.55;
+  color: var(--text-primary);
+  background: var(--bg-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── Subtle film grain overlay ── */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.028;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 200px 200px;
+}
+
+/* ────────────────────────────────────────
+   THEME TRANSITIONS — no flash
+──────────────────────────────────────── */
+
+body,
+.theme-transition {
+  transition:
+    background-color var(--t) ease,
+    color var(--t) ease,
+    border-color var(--t) ease,
+    box-shadow var(--t) ease;
+}
+
+/* ────────────────────────────────────────
+   TYPOGRAPHY SCALE
+──────────────────────────────────────── */
+
+.display {
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+/* ────────────────────────────────────────
+   PANEL — physical surface
+──────────────────────────────────────── */
+
+.panel {
+  background: var(--bg-elevated);
+  border-radius: 14px;
+  box-shadow: var(--panel-shadow);
+}
+
+/* ────────────────────────────────────────
+   SCROLLBAR + SELECTION
+──────────────────────────────────────── */
+
+::-webkit-scrollbar {
+  width: 3px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--stroke);
+  border-radius: 2px;
+}
+
+::selection {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+/* ────────────────────────────────────────
+   UPLOAD ZONE — cursor glow
+──────────────────────────────────────── */
+
+.upload-zone {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.upload-zone .glow {
+  position: absolute;
+  width: 360px;
+  height: 360px;
+  border-radius: 50%;
+  background: radial-gradient(circle at center, var(--accent-glow), transparent 70%);
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  transition: opacity 400ms ease;
+  will-change: transform;
+}
