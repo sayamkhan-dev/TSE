@@ -1,0 +1,134 @@
+{
+  "default": {
+    "name": "Tactical Sketch",
+    "description": "Clean minimalist edge render for football footage",
+    "preprocess": {
+      "clahe_clip_limit": 2.5,
+      "clahe_tile_grid": [
+        8,
+        8
+      ],
+      "bilateral_d": 9,
+      "bilateral_sigma_color": 80,
+      "bilateral_sigma_space": 80
+    },
+    "edges": {
+      "canny_low": 50,
+      "canny_high": 130,
+      "morph_kernel_size": 3,
+      "morph_iterations": 1,
+      "min_contour_area": 25
+    },
+    "temporal": {
+      "flow_max_corners": 200,
+      "flow_quality_level": 0.3,
+      "flow_min_distance": 7,
+      "blend_alpha": 0.12
+    },
+    "renderer": {
+      "background_lightness": 255,
+      "edge_dilation_kernel": 1,
+      "antialias_sigma": 0.6,
+      "edge_threshold": 60,
+      "line_color": [
+        18,
+        18,
+        22
+      ]
+    },
+    "export": {
+      "fps": 30,
+      "preset": "original",
+      "crf": 18,
+      "codec": "mp4v"
+    }
+  },
+  "high_contrast": {
+    "name": "High Contrast",
+    "description": "Stronger edges — broadcast footage",
+    "preprocess": {
+      "clahe_clip_limit": 3.0,
+      "clahe_tile_grid": [
+        8,
+        8
+      ],
+      "bilateral_d": 7,
+      "bilateral_sigma_color": 60,
+      "bilateral_sigma_space": 60
+    },
+    "edges": {
+      "canny_low": 40,
+      "canny_high": 110,
+      "morph_kernel_size": 3,
+      "morph_iterations": 1,
+      "min_contour_area": 20
+    },
+    "temporal": {
+      "flow_max_corners": 150,
+      "flow_quality_level": 0.3,
+      "flow_min_distance": 7,
+      "blend_alpha": 0.10
+    },
+    "renderer": {
+      "background_lightness": 255,
+      "edge_dilation_kernel": 2,
+      "antialias_sigma": 0.5,
+      "edge_threshold": 50,
+      "line_color": [
+        8,
+        8,
+        12
+      ]
+    },
+    "export": {
+      "fps": 30,
+      "preset": "original",
+      "crf": 18,
+      "codec": "mp4v"
+    }
+  },
+  "soft_sketch": {
+    "name": "Soft Sketch",
+    "description": "Lighter lines — aerial/drone shots",
+    "preprocess": {
+      "clahe_clip_limit": 2.0,
+      "clahe_tile_grid": [
+        8,
+        8
+      ],
+      "bilateral_d": 11,
+      "bilateral_sigma_color": 90,
+      "bilateral_sigma_space": 90
+    },
+    "edges": {
+      "canny_low": 60,
+      "canny_high": 150,
+      "morph_kernel_size": 3,
+      "morph_iterations": 1,
+      "min_contour_area": 30
+    },
+    "temporal": {
+      "flow_max_corners": 200,
+      "flow_quality_level": 0.25,
+      "flow_min_distance": 7,
+      "blend_alpha": 0.10
+    },
+    "renderer": {
+      "background_lightness": 255,
+      "edge_dilation_kernel": 1,
+      "antialias_sigma": 0.8,
+      "edge_threshold": 70,
+      "line_color": [
+        28,
+        28,
+        32
+      ]
+    },
+    "export": {
+      "fps": 30,
+      "preset": "original",
+      "crf": 20,
+      "codec": "mp4v"
+    }
+  }
+}
