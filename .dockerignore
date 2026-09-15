@@ -1,0 +1,14 @@
+.git
+.gitignore
+frontend/
+backend/uploads/
+backend/outputs/
+backend/venv/
+backend/.venv/
+**/__pycache__/
+**/*.py[cod]
+**/.env
+**/.env.*
+railway.json
+nixpacks.toml
+backend/render.yaml
