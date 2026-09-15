@@ -15,6 +15,13 @@ const PROCESS_STATES = [
   { label: 'Finalizing Output', sub: 'Encoding H.264 video file' },
 ]
 
+// Keys must match the profile names in backend/config/style_profiles.json
+const PROFILES = [
+  { key: 'default', label: 'Tactical Sketch' },
+  { key: 'high_contrast', label: 'High Contrast' },
+  { key: 'soft_sketch', label: 'Soft Sketch' },
+] as const
+
 export default function Home() {
   const [stage, setStage] = useState<Stage>('idle')
   const [isDragging, setIsDragging] = useState(false)
@@ -26,6 +33,7 @@ export default function Home() {
   const [error, setError] = useState<string | null>(null)
   const [theme, setTheme] = useState<'dark' | 'light'>('dark')
   const [glowPos, setGlowPos] = useState({ x: -999, y: -999 })
+  const [profile, setProfile] = useState<string>(PROFILES[0].key)
 
   const fileRef = useRef<HTMLInputElement>(null)
   const pollRef = useRef<ReturnType<typeof setInterval> | null>(null)
@@ -46,7 +54,7 @@ export default function Home() {
         setStateIdx(i)
       }, 2500)
     }
-    return () => { stepRef.current && clearInterval(stepRef.current) }
+    return () => { if (stepRef.current) clearInterval(stepRef.current) }
   }, [stage])
 
   const handleFile = useCallback(async (file: File) => {
@@ -65,7 +73,7 @@ export default function Home() {
       const { job_id } = await up.json()
       setJobId(job_id)
 
-      const proc = await fetch(`${API}/process/${job_id}`, { method: 'POST' })
+      const proc = await fetch(`${API}/process/${job_id}?profile=${profile}`, { method: 'POST' })
       if (!proc.ok) throw new Error(await proc.text())
       setStage('processing')
 
@@ -85,15 +93,15 @@ export default function Home() {
           }
         } catch { /* keep polling */ }
       }, 800)
-    } catch (e: any) {
-      setError(e.message ?? 'Something went wrong.')
+    } catch (e: unknown) {
+      setError(e instanceof Error ? e.message : 'Something went wrong.')
       setStage('error')
     }
-  }, [])
+  }, [profile])
 
   useEffect(() => () => {
-    pollRef.current && clearInterval(pollRef.current)
-    stepRef.current && clearInterval(stepRef.current)
+    if (pollRef.current) clearInterval(pollRef.current)
+    if (stepRef.current) clearInterval(stepRef.current)
   }, [])
 
   const onDrop = useCallback((e: React.DragEvent) => {
@@ -109,8 +117,8 @@ export default function Home() {
   }, [])
 
   const reset = () => {
-    pollRef.current && clearInterval(pollRef.current)
-    stepRef.current && clearInterval(stepRef.current)
+    if (pollRef.current) clearInterval(pollRef.current)
+    if (stepRef.current) clearInterval(stepRef.current)
     setStage('idle'); setJobId(null); setProgress(0)
     setStateIdx(0); setServerStage(''); setVideoUrl(null); setError(null)
   }
@@ -202,7 +210,7 @@ export default function Home() {
                 </h1>
                 <p style={{ fontSize: 14, color: 'var(--text-secondary)', lineHeight: 1.6 }}>
                   Upload football footage and receive a clean, minimalist<br />
-                  tactical-style animation — processed entirely on your machine.
+                  tactical-style animation — rendered with classical computer vision.
                 </p>
               </div>
 
@@ -271,17 +279,26 @@ export default function Home() {
               {/* Style selector */}
               <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                 <span style={{ fontSize: 12, color: 'var(--text-tertiary)', marginRight: 4 }}>Profile</span>
-                {['Tactical Sketch', 'High Contrast', 'Soft Sketch'].map((p, i) => (
-                  <button key={p} style={{
-                    padding: '4px 10px', borderRadius: 6,
-                    border: `1px solid ${i === 0 ? 'var(--accent)' : 'var(--stroke)'}`,
-                    background: i === 0 ? 'var(--accent-soft)' : 'transparent',
-                    color: i === 0 ? 'var(--accent)' : 'var(--text-tertiary)',
-                    fontSize: 12, fontWeight: 500, cursor: 'pointer',
-                  }}>
-                    {p}
-                  </button>
-                ))}
+                {PROFILES.map(({ key, label }) => {
+                  const active = key === profile
+                  return (
+                    <button
+                      key={key}
+                      onClick={() => setProfile(key)}
+                      aria-pressed={active}
+                      style={{
+                        padding: '4px 10px', borderRadius: 6,
+                        border: `1px solid ${active ? 'var(--accent)' : 'var(--stroke)'}`,
+                        background: active ? 'var(--accent-soft)' : 'transparent',
+                        color: active ? 'var(--accent)' : 'var(--text-tertiary)',
+                        fontSize: 12, fontWeight: 500, cursor: 'pointer',
+                        transition: 'color var(--t) var(--ease), border-color var(--t) var(--ease), background var(--t) var(--ease)',
+                      }}
+                    >
+                      {label}
+                    </button>
+                  )
+                })}
               </div>
 
               {/* Error */}
@@ -493,7 +510,7 @@ export default function Home() {
                 </div>
 
                 <span style={{ fontSize: 12, color: 'var(--text-tertiary)' }}>
-                  Processed locally · No data leaves your machine
+                  {PROFILES.find(p => p.key === profile)?.label} · H.264 MP4
                 </span>
               </motion.div>
             </motion.div>
